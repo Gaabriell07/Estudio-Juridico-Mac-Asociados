@@ -1,0 +1,438 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Foto from '../components/Foto.astro';
+import Icon from '../components/Icon.astro';
+import {
+  firma, hero, nosotros, pilares, bandas, areas, dosLados, cita, directora, red, porque, mapa, creditos, whatsappUrl,
+} from '../data/site';
+const year = new Date().getFullYear();
+const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(red.mensajeWhatsapp)}`;
+---
+<Base>
+  <Header />
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <Foto src={hero.imagen} alt="Plaza de Armas de Piura" eager />
+      <div class="hero__shade"></div>
+      <div class="hero__content pad">
+        <p class="pretitle reveal">{hero.pretitulo}</p>
+        <h1 class="hero__title reveal">{hero.titulo}</h1>
+        <div class="hero__actions reveal">
+          <a class="border-button border-button--gold" href={whatsappUrl} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={16} /> Agenda tu asesoría
+          </a>
+          <a class="border-button hero__ghost" href="#areas">Áreas de práctica</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL ESTUDIO -->
+    <section id="estudio" class="text-standard pad">
+      <h2 class="pretitle reveal">{nosotros.pretitulo}</h2>
+      <p class="serif-lg reveal">{nosotros.destacado}</p>
+      <div class="text-standard__flex">
+        <div class="text-standard__text reveal">
+          {nosotros.texto.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="links reveal">
+          {nosotros.enlaces.map((l) => <a class="border-button" href={l.href}>{l.label}</a>)}
+        </div>
+      </div>
+      <ul class="pillars reveal">
+        {pilares.map((p, i) => (
+          <li>
+            <span class="pillars__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- BANDA: Puente Bolognesi, entre Piura y Castilla -->
+    <div class="band band--full reveal"><Foto src={bandas.banda1} alt="Puente Bolognesi sobre el río Piura" /></div>
+
+    <!-- ÁREAS DE PRÁCTICA -->
+    <section id="areas" class="text-standard pad">
+      <h2 class="pretitle reveal">{areas.pretitulo}</h2>
+      <p class="serif-lg reveal">{areas.destacado}</p>
+      <ul class="areas reveal">
+        {areas.lista.map((a) => (
+          <li>
+            <h3>{a.titulo}</h3>
+            <p>{a.detalle}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- TRABAJADORES Y EMPLEADORES -->
+    <section class="two-sides pad">
+      <div class="two-sides__inner">
+        <h3 class="two-sides__title reveal">{dosLados.titulo}</h3>
+        <p class="serif-lg reveal">{dosLados.destacado}</p>
+        <div class="two-sides__cols">
+          {dosLados.columnas.map((c) => (
+            <article class="reveal">
+              <h4>{c.titulo}</h4>
+              <p>{c.texto}</p>
+            </article>
+          ))}
+        </div>
+        <a class="border-button border-button--gold reveal" href={whatsappUrl} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={16} /> {dosLados.enlaces[0].label}
+        </a>
+      </div>
+    </section>
+
+    <!-- DIRECTORA -->
+    <section id="directora" class="director pad">
+      <div class="director__photo reveal"><Foto src={directora.foto} alt={directora.nombre} /></div>
+      <div class="director__info">
+        <h2 class="pretitle reveal">{directora.pretitulo}</h2>
+        <p class="director__role reveal">{directora.cargo}</p>
+        <h3 class="director__name reveal">Dra. {directora.nombre}</h3>
+        <p class="director__motto reveal">{directora.lema}</p>
+        <div class="director__bio reveal">
+          {directora.bio.map((b) => <p>{b}</p>)}
+        </div>
+        <blockquote class="director__quote reveal">{directora.frase}</blockquote>
+        <div class="director__social reveal">
+          <a href={firma.redes.facebook} target="_blank" rel="noopener"><Icon name="facebook" size={16} /> Facebook</a>
+          <a href={firma.redes.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} /> Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <div class="gallery pad">
+      {bandas.galeria.map((g) => <div class="gallery__item reveal"><Foto src={g} alt={`${directora.nombre} en el estudio`} /></div>)}
+    </div>
+
+    <!-- CITA -->
+    <section class="quote pad reveal">
+      <blockquote>“{cita.texto}”</blockquote>
+      <p class="quote__byline">— {cita.autor}</p>
+    </section>
+
+    <!-- RED JURÍDICA FEMENINA -->
+    <section id="red" class="red pad">
+      <div class="red__text">
+        <h2 class="pretitle reveal">{red.pretitulo}</h2>
+        <p class="red__title reveal">{red.titulo}</p>
+        <p class="red__body reveal">{red.texto}</p>
+        <ul class="red__list reveal">
+          {red.lista.map((l) => <li>{l}</li>)}
+        </ul>
+        <p class="red__motto reveal">{red.lema}</p>
+        <div class="red__actions reveal">
+          <a class="border-button border-button--gold" href={redWhatsapp} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={16} /> Quiero unirme
+          </a>
+          <a class="red__social" href={firma.redes.redFacebook} target="_blank" rel="noopener" aria-label="Facebook de la Red"><Icon name="facebook" size={18} /></a>
+          <a class="red__social" href={firma.redes.redInstagram} target="_blank" rel="noopener" aria-label="Instagram de la Red"><Icon name="instagram" size={18} /></a>
+        </div>
+      </div>
+      <div class="red__img reveal"><Foto src={red.imagen} alt="Afiche de la Red Jurídica Femenina del Perú" /></div>
+    </section>
+
+    <!-- POR QUÉ ELEGIRNOS -->
+    <section id="porque" class="text-standard pad">
+      <h2 class="pretitle reveal">{porque.pretitulo}</h2>
+      <div class="cards">
+        {porque.items.map((c, i) => (
+          <article class="card reveal">
+            <div class="card__img"><Foto src={c.imagen} alt="" /></div>
+            <span class="card__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.titulo}</h3>
+            <p class="card__text">{c.texto}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- BANDA CON MÁRGENES -->
+    <div class="pad"><div class="band band--padded reveal"><Foto src={bandas.banda2} alt="Catedral de Piura" /></div></div>
+
+    <!-- MAPA -->
+    <section class="map" aria-label="Ubicación">
+      <div class="map__label pad reveal">
+        <p class="pretitle">{mapa.pretitulo}</p>
+        <p class="map__address">{mapa.direccion}</p>
+        <p class="map__note">{firma.atencion}.</p>
+        <a class="border-button" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapa.consulta)}`} target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <iframe
+        class="map__frame"
+        title={`Mapa: ${mapa.direccion}`}
+        src={`https://maps.google.com/maps?q=${encodeURIComponent(mapa.consulta)}&z=14&hl=es&output=embed`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </section>
+  </main>
+
+  <!-- FOOTER / CONTACTO -->
+  <footer id="contacto" class="footer pad">
+    <div class="footer__left">
+      <a href="#" class="footer__logo">
+        <span>MAC<em> Asociados</em></span>
+        <small>{firma.subtitulo}</small>
+      </a>
+      <p class="footer__claim">¿Tienes dudas sobre tu situación laboral o la de tu empresa? Escríbenos.</p>
+      <a class="border-button border-button--gold" href={whatsappUrl} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={16} /> Escríbenos por WhatsApp
+      </a>
+      <p class="copy">© {year} {firma.razonSocial}</p>
+      <p class="credits">
+        Fotos de Piura:{' '}
+        {creditos.map((c, i) => (
+          <>{i > 0 && ', '}<a href={c.url} target="_blank" rel="noopener">{c.autor}</a> ({c.licencia})</>
+        ))}
+        , vía Wikimedia Commons.
+      </p>
+    </div>
+    <div class="footer__right">
+      <div>
+        <h4>Sede</h4>
+        {firma.sedes.map((x) => <p><strong>{x.ciudad}</strong><br />{x.direccion}</p>)}
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        {firma.telefonos.map((t) => <p><a href={`tel:+51${t.replace(/\s/g, '')}`}>{t}</a></p>)}
+        <p class="footer__note">{firma.atencion}</p>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <div class="socials">
+          <a href={firma.redes.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" size={20} /></a>
+          <a href={firma.redes.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" size={20} /></a>
+          <a href={whatsappUrl} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" size={20} /></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" href={whatsappUrl} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <Icon name="whatsapp" size={28} />
+  </a>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { position: relative; height: 100svh; min-height: 560px; color: var(--white); }
+  .hero__shade {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(11, 23, 48, 0.7), transparent 30%),
+      linear-gradient(to top, rgba(11, 23, 48, 0.92), rgba(11, 23, 48, 0.35) 60%, transparent);
+  }
+  .hero :global(.foto) { position: absolute; inset: 0; background: var(--green); }
+  .hero :global(.foto::before) { color: var(--off-white); }
+  .hero__content { position: absolute; bottom: 0; padding-bottom: clamp(2.5rem, 7vw, 5rem); max-width: 1000px; }
+  .hero__content .pretitle { color: var(--gold-light); margin-bottom: 1.2rem; }
+  .hero__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6.4vw, 5rem);
+    line-height: 1.02;
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .hero__actions .border-button { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .hero__ghost:hover { background: var(--white); color: var(--dark-green); border-color: var(--white); }
+
+  /* TEXT STANDARD */
+  .text-standard { padding-block: var(--gap-l); }
+  .text-standard__flex {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    margin-top: 2.5rem; margin-left: auto; max-width: 62%;
+  }
+  .text-standard__text p + p { margin-top: 1rem; }
+  .text-standard__text { color: var(--very-dark-grey); font-size: 0.95rem; }
+  .links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+
+  /* PILARES */
+  .pillars {
+    list-style: none; padding: 0; margin: var(--gap-l) 0 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .pillars li { border-top: 1px solid var(--gold); padding-top: 1.2rem; }
+  .pillars__num { font-family: var(--serif); color: var(--gold); font-size: 1.1rem; }
+  .pillars h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; margin: 0.3rem 0 0.4rem; }
+  .pillars p { font-size: 0.88rem; color: var(--very-dark-grey); }
+
+  /* BANDS */
+  .band { height: 80svh; }
+  .band--full { width: 100%; }
+  .band--padded { height: 60svh; margin-bottom: var(--gap-l); }
+
+  /* ÁREAS */
+  .areas {
+    list-style: none; padding: 0;
+    margin: 3rem 0 0 auto; max-width: 62%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem;
+  }
+  .areas li { border-top: 1px solid var(--light-grey); padding: 1.3rem 0 1.6rem; }
+  .areas h3 { font-family: var(--serif); font-weight: 500; font-size: 1.55rem; }
+  .areas h3::before { content: '§ '; color: var(--gold); }
+  .areas p { font-size: 0.88rem; color: var(--very-dark-grey); margin-top: 0.3rem; }
+
+  /* TRABAJADORES / EMPLEADORES */
+  .two-sides { background: var(--green); color: var(--off-white); padding-block: var(--gap-l); }
+  .two-sides__inner { max-width: 1100px; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+  .two-sides__title { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); }
+  .two-sides .serif-lg { max-width: 30ch; }
+  .two-sides__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .two-sides__cols h4 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; color: var(--gold-light); margin: 0 0 0.6rem; }
+  .two-sides__cols p { font-size: 0.92rem; opacity: 0.85; }
+  .two-sides .border-button { display: inline-flex; align-items: center; gap: 0.55rem; }
+
+  /* DIRECTORA */
+  .director {
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: var(--gap-l);
+  }
+  .director__photo { aspect-ratio: 1 / 1; position: relative; }
+  .director__photo::after {
+    content: ''; position: absolute; inset: 1.2rem -1.2rem -1.2rem 1.2rem;
+    border: 1px solid var(--gold); z-index: -1;
+  }
+  .director__photo :global(img) { object-position: center top; }
+  .director__role { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--medium-grey); }
+  .director__name { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.05; margin: 0.5rem 0 0.6rem; }
+  .director__motto { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.15rem; }
+  .director__bio { margin-top: 1.6rem; color: var(--very-dark-grey); font-size: 0.95rem; }
+  .director__bio p + p { margin-top: 0.8rem; }
+  .director__quote {
+    margin-top: 1.8rem; padding-left: 1.2rem; border-left: 2px solid var(--gold);
+    font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.35;
+  }
+  .director__social { display: flex; gap: 1.5rem; margin-top: 1.8rem; font-size: 0.82rem; }
+  .director__social a { display: inline-flex; align-items: center; gap: 0.45rem; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .director__social a:hover { color: var(--gold); }
+
+  /* GALLERY */
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-bottom: var(--gap-l); max-width: 1100px; margin: 0 auto; }
+  .gallery__item { aspect-ratio: 4 / 5; }
+  .gallery__item :global(img) { object-position: center 25%; }
+
+  /* QUOTE */
+  .quote { max-width: 1000px; margin: 0 auto; padding-bottom: var(--gap-l); }
+  .quote blockquote {
+    text-align: center; font-family: var(--serif); font-weight: 400; font-style: italic;
+    font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.2;
+  }
+  .quote__byline { text-align: center; margin-top: 1rem; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+
+  /* RED JURÍDICA FEMENINA */
+  .red {
+    background: var(--dark-green); color: var(--off-white);
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 6vw, 6rem);
+    align-items: center; padding-block: var(--gap-l);
+    border-top: 3px solid var(--wine);
+  }
+  .red .pretitle { color: var(--gold-light); }
+  .red__title { font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.05; color: var(--gold-light); }
+  .red__body { margin-top: 1.5rem; opacity: 0.85; max-width: 52ch; font-size: 0.95rem; }
+  .red__list { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 0.6rem; font-size: 0.92rem; }
+  .red__list li::before { content: '✓'; color: var(--gold); margin-right: 0.7rem; }
+  .red__motto { margin-top: 1.8rem; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #d9a6b8; }
+  .red__actions { display: flex; align-items: center; gap: 0.8rem; margin-top: 2rem; flex-wrap: wrap; }
+  .red__actions .border-button { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .red__social {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(250, 246, 239, 0.35); transition: background 0.25s, color 0.25s;
+  }
+  .red__social:hover { background: var(--off-white); color: var(--dark-green); }
+  .red__img { aspect-ratio: 853 / 1280; width: 100%; max-width: 440px; justify-self: center; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4); }
+  .red__img :global(.foto) { background: var(--green); }
+  .red__img :global(img) { object-fit: cover; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .card { display: flex; flex-direction: column; }
+  .card__img { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 1.4rem; }
+  .card__img :global(img) { transition: transform 0.8s ease; object-position: center 30%; }
+  .card:hover .card__img :global(img) { transform: scale(1.04); }
+  .card__num {
+    font-family: var(--serif); font-size: 2.6rem; line-height: 1;
+    color: var(--gold); border-top: 1px solid var(--green); padding-top: 1rem;
+  }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.15; margin: 0.8rem 0 0.7rem; }
+  .card__text { font-size: 0.88rem; color: var(--very-dark-grey); }
+
+  /* MAPA */
+  .map {
+    display: grid; grid-template-columns: minmax(280px, 32%) 1fr;
+    height: 60svh; min-height: 420px; background: var(--off-white);
+  }
+  .map__frame { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(0.4) contrast(1.05); }
+  .map__label { align-self: center; padding-block: 2.5rem; }
+  .map__label .pretitle { margin-bottom: 1rem; }
+  .map__address { font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 2.6vw, 2.4rem); line-height: 1.1; }
+  .map__note { font-size: 0.88rem; color: var(--very-dark-grey); margin: 0.8rem 0 1.6rem; max-width: 32ch; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--dark-green); color: var(--off-white);
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem;
+    padding-block: var(--gap-l) 2.5rem; font-size: 0.88rem;
+  }
+  .footer__left { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+  .footer__logo span { display: block; font-family: var(--serif); font-weight: 500; font-size: 2.4rem; letter-spacing: 0.06em; line-height: 1; }
+  .footer__logo em { font-weight: 400; font-size: 0.7em; letter-spacing: 0.02em; color: var(--gold-light); }
+  .footer__logo small { display: block; margin-top: 0.4rem; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .footer__claim { max-width: 34ch; opacity: 0.8; }
+  .footer .border-button { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .copy { margin-top: auto; opacity: 0.6; font-size: 0.78rem; }
+  .credits { opacity: 0.45; font-size: 0.68rem; margin-top: -1rem; max-width: 40ch; }
+  .credits a { text-decoration: underline; }
+  .footer__right { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .footer h4 { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 0.8rem; color: var(--gold); }
+  .footer p + p { margin-top: 0.6rem; }
+  .footer strong { font-weight: 600; }
+  .footer__note { opacity: 0.7; font-size: 0.8rem; }
+  .footer__right a:hover { text-decoration: underline; }
+  .socials { display: flex; gap: 0.7rem; }
+  .socials a {
+    display: grid; place-items: center; width: 42px; height: 42px;
+    border: 1px solid rgba(250, 246, 239, 0.35); border-radius: 50%;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .socials a:hover { background: var(--gold); color: var(--dark-green); border-color: var(--gold); text-decoration: none; }
+
+  /* WHATSAPP FLOTANTE */
+  .wa-float {
+    position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 40;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #25d366; color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s;
+  }
+  .wa-float:hover { transform: scale(1.08); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1000px) {
+    .text-standard__flex, .areas { max-width: none; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .director, .red, .footer { grid-template-columns: 1fr; }
+    .director__photo { max-width: 520px; }
+    .red__img { max-width: 460px; justify-self: start; }
+  }
+  @media (max-width: 640px) {
+    .map { grid-template-columns: 1fr; height: auto; min-height: 0; }
+    .map__frame { height: 380px; }
+    .text-standard__flex, .areas, .pillars, .two-sides__cols, .gallery, .footer__right, .cards { grid-template-columns: 1fr; }
+    .cards { gap: 3rem; }
+    .band { height: 50svh; }
+    .gallery__item { aspect-ratio: 4 / 5; }
+    .director__photo::after { inset: 0.8rem -0.6rem -0.8rem 0.8rem; }
+    .wa-float { width: 52px; height: 52px; right: 1rem; bottom: 1rem; }
+  }
+</style>

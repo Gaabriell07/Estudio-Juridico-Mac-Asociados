@@ -1,0 +1,76 @@
+:root {
+  /* Paleta azul marino + dorado, tomada de la marca MAC */
+  --white: #ffffff;
+  --very-light-grey: #f4f2ee;
+  --light-grey: #e6e1d8;
+  --medium-grey: #9a8f7d;
+  --very-dark-grey: #4a4f5c;
+  --off-white: #faf6ef;
+  --light-green: #ebe3d4;   /* fondo de imágenes que cargan (crema) */
+  --green: #14264a;          /* azul marino principal */
+  --dark-green: #0b1730;     /* azul noche */
+  --gold: #b8955a;
+  --gold-light: #dcc39a;
+  --wine: #8a2f4f;           /* acento de la Red Jurídica Femenina */
+
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Montserrat', Arial, sans-serif;
+
+  --pad: clamp(1.25rem, 5vw, 4.5rem);
+  --gap-xl: clamp(5rem, 11vw, 10rem);
+  --gap-l: clamp(3.5rem, 7vw, 6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--green);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, blockquote { margin: 0; }
+img { max-width: 100%; }
+
+.pad { padding-inline: var(--pad); }
+
+.pretitle {
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.6rem;
+}
+
+.serif-lg {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
+  max-width: 26ch;
+}
+
+.border-button {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid currentColor;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  transition: background 0.25s, color 0.25s;
+}
+.border-button:hover { background: var(--green); color: var(--white); border-color: var(--green); }
+.border-button--gold { background: var(--gold); border-color: var(--gold); color: var(--dark-green); font-weight: 600; }
+.border-button--gold:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--dark-green); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
