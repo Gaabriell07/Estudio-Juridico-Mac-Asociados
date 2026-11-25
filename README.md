@@ -42,5 +42,5 @@ npm run build    # genera /dist
 
 ## Créditos de imágenes
 
-Fotos de Piura vía Wikimedia Commons (CC BY-SA 4.0): Edward J. Quevedo Macalupú, Solperuano y Pitxiquin.
+Fotos de stock: [Pexels](https://www.pexels.com) (licencia libre).
 Las fotos de la Dra. Morales y el afiche de la Red provienen de sus redes oficiales.

@@ -4,10 +4,9 @@ import Header from '../components/Header.astro';
 import Foto from '../components/Foto.astro';
 import Icon from '../components/Icon.astro';
 import {
-  firma, hero, nosotros, pilares, bandas, areas, dosLados, cita, directora, red, porque, mapa, creditos, whatsappUrl,
+  firma, hero, nosotros, pilares, bandas, areas, dosLados, casos, cita, directora, red, porque, mapa, whatsappUrl, wa,
 } from '../data/site';
 const year = new Date().getFullYear();
-const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(red.mensajeWhatsapp)}`;
 ---
 <Base>
   <Header />
@@ -15,11 +14,12 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
   <main>
     <!-- HERO -->
     <section class="hero">
-      <Foto src={hero.imagen} alt="Plaza de Armas de Piura" eager />
+      <Foto src={hero.imagen} alt="Balanza de la justicia sobre un escritorio" eager />
       <div class="hero__shade"></div>
       <div class="hero__content pad">
         <p class="pretitle reveal">{hero.pretitulo}</p>
         <h1 class="hero__title reveal">{hero.titulo}</h1>
+        <p class="hero__sub reveal">{hero.bajada}</p>
         <div class="hero__actions reveal">
           <a class="border-button border-button--gold" href={whatsappUrl} target="_blank" rel="noopener">
             <Icon name="whatsapp" size={16} /> Agenda tu asesoría
@@ -52,8 +52,8 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
       </ul>
     </section>
 
-    <!-- BANDA: Puente Bolognesi, entre Piura y Castilla -->
-    <div class="band band--full reveal"><Foto src={bandas.banda1} alt="Puente Bolognesi sobre el río Piura" /></div>
+    <!-- BANDA LABORAL -->
+    <div class="band band--full reveal"><Foto src={bandas.laboral} alt="Trabajadores con equipo de protección personal" /></div>
 
     <!-- ÁREAS DE PRÁCTICA -->
     <section id="areas" class="text-standard pad">
@@ -67,6 +67,7 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
           </li>
         ))}
       </ul>
+      <p class="areas__more reveal">{areas.otras}</p>
     </section>
 
     <!-- TRABAJADORES Y EMPLEADORES -->
@@ -78,15 +79,35 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
           {dosLados.columnas.map((c) => (
             <article class="reveal">
               <h4>{c.titulo}</h4>
-              <p>{c.texto}</p>
+              <p>{c.intro}</p>
+              <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
             </article>
           ))}
         </div>
         <a class="border-button border-button--gold reveal" href={whatsappUrl} target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={16} /> {dosLados.enlaces[0].label}
+          <Icon name="whatsapp" size={16} /> {dosLados.enlace}
         </a>
       </div>
     </section>
+
+    <!-- CASOS FRECUENTES -->
+    <section id="casos" class="text-standard pad">
+      <h2 class="pretitle reveal">{casos.pretitulo}</h2>
+      <p class="serif-lg reveal">{casos.destacado}</p>
+      <div class="cases">
+        {casos.lista.map((c) => (
+          <article class="case reveal">
+            <span class={`case__tag case__tag--${c.tag.toLowerCase()}`}>{c.tag}</span>
+            <h3>{c.pregunta}</h3>
+            <p>{c.respuesta}</p>
+            <a href={wa(`Hola, vengo de su página web. Quisiera consultar sobre: ${c.pregunta}`)} target="_blank" rel="noopener">Consultar este caso →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- BANDA TRIBUTARIA -->
+    <div class="band band--full reveal"><Foto src={bandas.tributario} alt="Formularios tributarios y calculadora" /></div>
 
     <!-- DIRECTORA -->
     <section id="directora" class="director pad">
@@ -109,7 +130,7 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
 
     <!-- GALERÍA -->
     <div class="gallery pad">
-      {bandas.galeria.map((g) => <div class="gallery__item reveal"><Foto src={g} alt={`${directora.nombre} en el estudio`} /></div>)}
+      {bandas.galeria.map((g) => <div class="gallery__item reveal"><Foto src={g.src} alt={g.alt} /></div>)}
     </div>
 
     <!-- CITA -->
@@ -127,14 +148,25 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
         <ul class="red__list reveal">
           {red.lista.map((l) => <li>{l}</li>)}
         </ul>
+        <div class="red__acts reveal">
+          {red.actividades.map((a) => (
+            <div>
+              <h4>{a.titulo}</h4>
+              <p>{a.texto}</p>
+            </div>
+          ))}
+        </div>
         <p class="red__motto reveal">{red.lema}</p>
+        <p class="red__req reveal">{red.requisito}</p>
         <div class="red__actions reveal">
-          <a class="border-button border-button--gold" href={redWhatsapp} target="_blank" rel="noopener">
-            <Icon name="whatsapp" size={16} /> Quiero unirme
+          <a class="border-button border-button--gold" href={red.inscripcion} target="_blank" rel="noopener">Inscríbete en la Red</a>
+          <a class="border-button red__ghost" href={wa('Hola, soy abogada y quisiera información para unirme a la Red Jurídica Femenina del Perú.')} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={16} /> Más información
           </a>
           <a class="red__social" href={firma.redes.redFacebook} target="_blank" rel="noopener" aria-label="Facebook de la Red"><Icon name="facebook" size={18} /></a>
           <a class="red__social" href={firma.redes.redInstagram} target="_blank" rel="noopener" aria-label="Instagram de la Red"><Icon name="instagram" size={18} /></a>
         </div>
+        <p class="red__mail reveal">Correo: <a href={`mailto:${red.email}`}>{red.email}</a></p>
       </div>
       <div class="red__img reveal"><Foto src={red.imagen} alt="Afiche de la Red Jurídica Femenina del Perú" /></div>
     </section>
@@ -153,9 +185,6 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
         ))}
       </div>
     </section>
-
-    <!-- BANDA CON MÁRGENES -->
-    <div class="pad"><div class="band band--padded reveal"><Foto src={bandas.banda2} alt="Catedral de Piura" /></div></div>
 
     <!-- MAPA -->
     <section class="map" aria-label="Ubicación">
@@ -188,13 +217,7 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
         <Icon name="whatsapp" size={16} /> Escríbenos por WhatsApp
       </a>
       <p class="copy">© {year} {firma.razonSocial}</p>
-      <p class="credits">
-        Fotos de Piura:{' '}
-        {creditos.map((c, i) => (
-          <>{i > 0 && ', '}<a href={c.url} target="_blank" rel="noopener">{c.autor}</a> ({c.licencia})</>
-        ))}
-        , vía Wikimedia Commons.
-      </p>
+      <p class="credits">Fotografías de stock: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p>
     </div>
     <div class="footer__right">
       <div>
@@ -242,6 +265,7 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
     font-size: clamp(2.4rem, 6.4vw, 5rem);
     line-height: 1.02;
   }
+  .hero__sub { font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.5rem); color: var(--gold-light); margin-top: 1rem; }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
   .hero__actions .border-button { display: inline-flex; align-items: center; gap: 0.55rem; }
   .hero__ghost:hover { background: var(--white); color: var(--dark-green); border-color: var(--white); }
@@ -282,6 +306,8 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
   .areas h3::before { content: '§ '; color: var(--gold); }
   .areas p { font-size: 0.88rem; color: var(--very-dark-grey); margin-top: 0.3rem; }
 
+  .areas__more { margin: 1.5rem 0 0 auto; max-width: 62%; font-size: 0.88rem; color: var(--medium-grey); font-style: italic; }
+
   /* TRABAJADORES / EMPLEADORES */
   .two-sides { background: var(--green); color: var(--off-white); padding-block: var(--gap-l); }
   .two-sides__inner { max-width: 1100px; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
@@ -290,6 +316,24 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
   .two-sides__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
   .two-sides__cols h4 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; color: var(--gold-light); margin: 0 0 0.6rem; }
   .two-sides__cols p { font-size: 0.92rem; opacity: 0.85; }
+  .two-sides__cols ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.45rem; font-size: 0.9rem; }
+  .two-sides__cols li::before { content: '—'; color: var(--gold); margin-right: 0.6rem; }
+
+  /* CASOS */
+  .cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .case {
+    display: flex; flex-direction: column; gap: 0.7rem;
+    background: var(--off-white); border-top: 2px solid var(--gold); padding: 1.5rem 1.3rem 1.4rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .case:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(11, 23, 48, 0.08); }
+  .case__tag { align-self: flex-start; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.25rem 0.55rem; background: var(--green); color: var(--gold-light); }
+  .case__tag--tributario { background: var(--gold); color: var(--dark-green); }
+  .case__tag--empresas { background: var(--wine); color: #fff; }
+  .case h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.15; }
+  .case p { font-size: 0.85rem; color: var(--very-dark-grey); flex: 1; }
+  .case a { font-size: 0.78rem; font-weight: 600; color: var(--green); }
+  .case a:hover { color: var(--gold); }
   .two-sides .border-button { display: inline-flex; align-items: center; gap: 0.55rem; }
 
   /* DIRECTORA */
@@ -318,8 +362,7 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
 
   /* GALLERY */
   .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-bottom: var(--gap-l); max-width: 1100px; margin: 0 auto; }
-  .gallery__item { aspect-ratio: 4 / 5; }
-  .gallery__item :global(img) { object-position: center 25%; }
+  .gallery__item { aspect-ratio: 3 / 2; }
 
   /* QUOTE */
   .quote { max-width: 1000px; margin: 0 auto; padding-bottom: var(--gap-l); }
@@ -341,6 +384,13 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
   .red__body { margin-top: 1.5rem; opacity: 0.85; max-width: 52ch; font-size: 0.95rem; }
   .red__list { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 0.6rem; font-size: 0.92rem; }
   .red__list li::before { content: '✓'; color: var(--gold); margin-right: 0.7rem; }
+  .red__acts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .red__acts h4 { margin: 0 0 0.3rem; font-family: var(--serif); font-weight: 500; font-size: 1.4rem; color: var(--gold-light); }
+  .red__acts p { font-size: 0.85rem; opacity: 0.8; }
+  .red__req { margin-top: 0.6rem; font-size: 0.85rem; opacity: 0.8; }
+  .red__ghost:hover { background: var(--off-white); color: var(--dark-green); border-color: var(--off-white); }
+  .red__mail { margin-top: 1.2rem; font-size: 0.8rem; opacity: 0.7; }
+  .red__mail a { text-decoration: underline; }
   .red__motto { margin-top: 1.8rem; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #d9a6b8; }
   .red__actions { display: flex; align-items: center; gap: 0.8rem; margin-top: 2rem; flex-wrap: wrap; }
   .red__actions .border-button { display: inline-flex; align-items: center; gap: 0.55rem; }
@@ -420,7 +470,8 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
   /* RESPONSIVE */
   @media (max-width: 1000px) {
     .text-standard__flex, .areas { max-width: none; }
-    .cards { grid-template-columns: repeat(2, 1fr); }
+    .cards, .cases { grid-template-columns: repeat(2, 1fr); }
+    .areas__more { max-width: none; }
     .director, .red, .footer { grid-template-columns: 1fr; }
     .director__photo { max-width: 520px; }
     .red__img { max-width: 460px; justify-self: start; }
@@ -428,10 +479,9 @@ const redWhatsapp = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(r
   @media (max-width: 640px) {
     .map { grid-template-columns: 1fr; height: auto; min-height: 0; }
     .map__frame { height: 380px; }
-    .text-standard__flex, .areas, .pillars, .two-sides__cols, .gallery, .footer__right, .cards { grid-template-columns: 1fr; }
+    .text-standard__flex, .areas, .pillars, .two-sides__cols, .gallery, .footer__right, .cards, .cases, .red__acts { grid-template-columns: 1fr; }
     .cards { gap: 3rem; }
     .band { height: 50svh; }
-    .gallery__item { aspect-ratio: 4 / 5; }
     .director__photo::after { inset: 0.8rem -0.6rem -0.8rem 0.8rem; }
     .wa-float { width: 52px; height: 52px; right: 1rem; bottom: 1rem; }
   }

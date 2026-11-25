@@ -1,6 +1,8 @@
 // ─────────────────────────────────────────────────────────────
 // TODO EL CONTENIDO DE LA WEB ESTÁ AQUÍ.
 // Las imágenes van en /public/images/ con el nombre indicado.
+// Información tomada de las redes oficiales de la Dra. Karla Morales,
+// del Estudio MAC Asociados y de la Red Jurídica Femenina del Perú.
 // ─────────────────────────────────────────────────────────────
 
 export const firma = {
@@ -25,11 +27,13 @@ export const firma = {
 };
 
 // Enlace de WhatsApp con el mensaje ya escrito
-export const whatsappUrl = `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(firma.whatsappMensaje)}`;
+export const wa = (mensaje: string) => `https://wa.me/${firma.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+export const whatsappUrl = wa(firma.whatsappMensaje);
 
 export const nav = [
   { label: 'El Estudio', href: '#estudio' },
-  { label: 'Áreas', href: '#areas' },
+  { label: 'Servicios', href: '#areas' },
+  { label: 'Casos frecuentes', href: '#casos' },
   { label: 'Directora', href: '#directora' },
   { label: 'Red Jurídica Femenina', href: '#red' },
   { label: 'Contacto', href: '#contacto' },
@@ -37,8 +41,9 @@ export const nav = [
 
 export const hero = {
   imagen: '/images/hero.jpg',
-  pretitulo: 'Asesoría legal en Piura y todo el Perú',
+  pretitulo: 'Abogada laboral y tributaria · Piura',
   titulo: 'Protegemos empresas. Defendemos personas.',
+  bajada: 'Prevención legal hoy. Seguridad jurídica mañana.',
 };
 
 export const nosotros = {
@@ -46,11 +51,11 @@ export const nosotros = {
   destacado:
     'Asesoría legal para prevenir contingencias y defender derechos. Atendemos a empresas y personas en todo el Perú.',
   texto: [
-    'Estudio MAC Asociados es un estudio jurídico con sede en Castilla, Piura, dirigido por la abogada Karla B. Morales Fiestas. Somos especialistas en derecho laboral y tributario, y también asesoramos en materia corporativa, administrativa, penal y de familia.',
-    'Trabajamos con un enfoque preventivo: revisamos a tiempo lo que puede convertirse en un problema y, cuando hace falta, defendemos tus derechos con firmeza. Atendemos de forma presencial o virtual.',
+    'Estudio MAC Asociados – Asesoría Integral S.A.C. es un estudio jurídico con sede en Castilla, Piura, dirigido por la Dra. Karla B. Morales Fiestas. Nos especializamos en derecho laboral y tributario, y contamos con un equipo contable para acompañar a las empresas en sus obligaciones ante SUNAT.',
+    'Asesoramos a trabajadores que necesitan hacer valer sus derechos y a empleadores que quieren cumplir la ley antes de que llegue una inspección de SUNAFIL o una fiscalización de SUNAT. Atendemos de forma presencial o virtual.',
   ],
   enlaces: [
-    { label: 'Ver áreas de práctica', href: '#areas' },
+    { label: 'Ver servicios', href: '#areas' },
     { label: 'Conoce a la directora', href: '#directora' },
   ],
 };
@@ -62,22 +67,44 @@ export const pilares = [
 ];
 
 export const bandas = {
-  banda1: '/images/banda-1.jpg',
-  banda2: '/images/banda-2.jpg',
-  galeria: ['/images/galeria-1.jpg', '/images/galeria-2.jpg'],
+  laboral: '/images/banda-laboral.jpg',
+  tributario: '/images/banda-tributario.jpg',
+  galeria: [
+    { src: '/images/galeria-1.jpg', alt: 'Abogada asesorando a un cliente' },
+    { src: '/images/galeria-2.jpg', alt: 'Revisión y firma de un contrato' },
+  ],
 };
 
 export const areas = {
-  pretitulo: 'Áreas de Práctica',
+  pretitulo: 'Servicios',
   destacado: 'Especialistas en derecho laboral y tributario, con asesoría integral para empresas y personas.',
   lista: [
-    { titulo: 'Derecho Laboral', detalle: 'Trabajadores sin planilla, despidos, beneficios sociales, CTS, gratificaciones e inspecciones de SUNAFIL.' },
-    { titulo: 'Derecho Tributario', detalle: 'Asesoría ante SUNAT, fiscalizaciones, reclamos y planificación tributaria.' },
-    { titulo: 'Derecho Corporativo', detalle: 'Constitución de empresas, contratos y asesoría permanente a negocios.' },
-    { titulo: 'Derecho Administrativo', detalle: 'Procedimientos ante entidades públicas, descargos y recursos.' },
-    { titulo: 'Derecho Penal', detalle: 'Defensa técnica, denuncias y asesoría a agraviados.' },
-    { titulo: 'Derecho de Familia', detalle: 'Alimentos, divorcio, tenencia y régimen de visitas.' },
+    {
+      titulo: 'Laboral para trabajadores',
+      detalle: 'Despidos, renuncias forzadas, trabajo sin planilla, recibos por honorarios encubiertos, horas extras, CTS, vacaciones, gratificaciones y liquidaciones.',
+    },
+    {
+      titulo: 'Laboral para empleadores',
+      detalle: 'Cumplimiento laboral, planillas, contratos sujetos a modalidad, despidos bien hechos, reglamentos internos y defensa ante inspecciones de SUNAFIL.',
+    },
+    {
+      titulo: 'Seguridad y Salud en el Trabajo',
+      detalle: 'Implementación de la Ley N.° 29783, prevención de riesgos, protocolos ante lluvias y emergencias, y SCTR para actividades de alto riesgo.',
+    },
+    {
+      titulo: 'Tributario',
+      detalle: 'Fiscalizaciones de SUNAT, crédito fiscal del IGV, detracciones, facturación electrónica, SIRE e incremento patrimonial no justificado.',
+    },
+    {
+      titulo: 'Contable',
+      detalle: 'Declaraciones mensuales, libros electrónicos, control de vencimientos tributarios y prevención de multas.',
+    },
+    {
+      titulo: 'Corporativo',
+      detalle: 'Constitución de empresas y estatutos a la medida: socios, gerencia, transferencia de participaciones y prevención de conflictos societarios.',
+    },
   ],
+  otras: 'También asesoramos en derecho administrativo, penal y de familia.',
 };
 
 export const dosLados = {
@@ -86,16 +113,64 @@ export const dosLados = {
   columnas: [
     {
       titulo: 'Si eres trabajador',
-      texto:
-        'Que no te registren en planilla no significa que no tengas derechos. Te ayudamos a reclamar tu remuneración, horas extras, vacaciones, EsSalud y beneficios sociales como CTS y gratificaciones.',
+      intro: 'Que no te registren en planilla no significa que no tengas derechos.',
+      items: ['Remuneración y horas extras', 'Descansos y vacaciones', 'EsSalud desde el inicio', 'CTS, gratificaciones y asignación familiar', 'Defensa ante despidos y renuncias forzadas'],
     },
     {
       titulo: 'Si eres empleador',
-      texto:
-        'Tener trabajadores fuera de planilla puede salir muy caro: multas de SUNAFIL, pagos retroactivos e inspecciones. Te ayudamos a ordenar tu empresa y a cumplir la norma a tiempo.',
+      intro: 'Tener trabajadores fuera de planilla puede salir muy caro.',
+      items: ['Multas de SUNAFIL', 'Pagos retroactivos de beneficios', 'Riesgo de inspección en cualquier momento', 'Reposiciones e indemnizaciones por despidos mal hechos', 'Contingencias ante SUNAT'],
     },
   ],
-  enlaces: [{ label: 'Consulta tu caso', href: '#contacto' }],
+  enlace: 'Consulta tu caso',
+};
+
+// Casos tomados de las publicaciones de la Dra. Morales en redes sociales
+export const casos = {
+  pretitulo: 'Casos frecuentes',
+  destacado: '¿Te pasó algo de esto? Cada caso se analiza de forma individual, pero conocer tus derechos marca la diferencia.',
+  lista: [
+    {
+      tag: 'Laboral',
+      pregunta: '¿Te dijeron que lo mejor es que renuncies?',
+      respuesta: 'Si tú no decidiste terminar el vínculo, no conviertas la decisión de la empresa en tu renuncia. Una renuncia obtenida con presión o engaño puede cuestionarse.',
+    },
+    {
+      tag: 'Laboral',
+      pregunta: '¿Emites recibos por honorarios, pero tienes jefe y horario?',
+      respuesta: 'Los hechos pesan más que el nombre del contrato. Si hay subordinación, podría existir una relación laboral con todos sus beneficios.',
+    },
+    {
+      tag: 'Laboral',
+      pregunta: '¿Tu jefe te escribe a las 10 p. m.?',
+      respuesta: 'Si después de tu horario realizas trabajo efectivo, puede generar horas extras (+25 % y +35 %). Guarda mensajes y correos como prueba.',
+    },
+    {
+      tag: 'Laboral',
+      pregunta: '¿Tu contrato dice “plazo fijo”?',
+      respuesta: 'Poner una fecha de vencimiento no basta. Sin causa objetiva, el contrato puede desnaturalizarse y considerarse a plazo indeterminado.',
+    },
+    {
+      tag: 'Empresas',
+      pregunta: '¿Vas a despedir a un trabajador?',
+      respuesta: 'Un despido mal realizado puede costar reposición, indemnización y multas de SUNAFIL. Hazlo con asesoría desde el primer paso.',
+    },
+    {
+      tag: 'Empresas',
+      pregunta: '¿Depositaste la CTS a tiempo?',
+      respuesta: 'No depositarla en plazo es una infracción grave: el empleador debe regularizar, pagar intereses y puede ser sancionado.',
+    },
+    {
+      tag: 'Tributario',
+      pregunta: '¿SUNAT rechazó tu factura electrónica?',
+      respuesta: 'Tener el PDF y el XML no garantiza su validez. Si fue rechazada, SUNAT podría desconocer tu crédito fiscal del IGV.',
+    },
+    {
+      tag: 'Tributario',
+      pregunta: '¿Recibes muchos Yapeos y Plineos?',
+      respuesta: 'No significa automáticamente pagar impuestos, pero si no puedes sustentar el origen del dinero, SUNAT podría ver un incremento patrimonial no justificado.',
+    },
+  ],
 };
 
 export const cita = {
@@ -106,14 +181,14 @@ export const cita = {
 export const directora = {
   pretitulo: 'Directora',
   nombre: 'Karla B. Morales Fiestas',
-  cargo: 'Abogada laboral y tributaria',
+  cargo: 'Abogada · Especialista en Derecho Laboral y Tributario',
   foto: '/images/karla-morales.jpg',
   lema: 'Abogada · Líder · Comprometida',
   bio: [
-    'Dirige el Estudio MAC Asociados desde Piura, con un trabajo centrado en el derecho laboral y tributario y en la prevención de riesgos legales para empresas.',
-    'Es impulsora de la Red Jurídica Femenina del Perú, una red nacional de abogadas que conecta, capacita y promueve el liderazgo femenino en el Derecho.',
+    'Directora del Estudio MAC Asociados, en Piura. Su trabajo se centra en el derecho laboral y tributario y en la prevención de riesgos legales para empresas, sin perder de vista la defensa de los trabajadores.',
+    'Es fundadora y Presidenta Ejecutiva de la Red Jurídica Femenina del Perú. Además, difunde en redes sociales análisis laborales y tributarios para que trabajadores y empresarios conozcan sus derechos y obligaciones, y participa en iniciativas sociales y de gestión de riesgos en Castilla.',
   ],
-  frase: '“No me definen los cargos, sino mis convicciones, mis decisiones y las huellas que dejo en el camino.”',
+  frase: '“El liderazgo no empezó con un cargo, empezó con una decisión: involucrarme en lugar de quedarme mirando.”',
 };
 
 export const red = {
@@ -121,15 +196,21 @@ export const red = {
   titulo: 'Conecta. Crece. Posiciónate.',
   imagen: '/images/red-juridica.jpg',
   texto:
-    'Un espacio para abogadas de todo el Perú, impulsado por Karla Morales. No es un grupo masivo: es una red de abogadas con criterio, ética y visión, que ya cuenta con coordinadoras en distintas regiones del país.',
+    'Una red nacional de mujeres del Derecho, formalmente constituida y fundada por la Dra. Karla Morales. No es un grupo masivo: es una red de abogadas con criterio, ética y visión, que ya cuenta con 14 coordinadoras en distintas regiones del país.',
   lista: [
     'Networking profesional real',
     'Intercambio de conocimiento jurídico',
     'Oportunidades laborales y alianzas estratégicas',
-    'Capacitaciones con certificado para asociadas',
+    'Capacitaciones con certificado gratuito para asociadas',
   ],
+  actividades: [
+    { titulo: 'Martes en Red', texto: 'Transmisiones en vivo con especialistas sobre temas que interesan a la ciudadanía.' },
+    { titulo: 'Abogacía 360°', texto: 'Encuentros virtuales de formación: estrategia, negociación, IA aplicada y marca personal.' },
+  ],
+  requisito: 'Para abogadas y bachilleres en Derecho de todo el Perú.',
   lema: 'Unidas · Capacitadas · Influyentes · Líderes',
-  mensajeWhatsapp: 'Hola, soy abogada y quisiera información para unirme a la Red Jurídica Femenina del Perú.',
+  inscripcion: 'https://docs.google.com/forms/d/e/1FAIpQLSehAtTQnVqivc8jXusm8j6oY0FKcQm3splPiXR4Ve_B2ophgw/viewform',
+  email: 'red.juridica.fememina.peru@gmail.com',
 };
 
 export const porque = {
@@ -137,7 +218,7 @@ export const porque = {
   items: [
     {
       titulo: 'Enfoque preventivo',
-      texto: 'Te ayudamos a evitar multas, contingencias y juicios antes de que ocurran.',
+      texto: 'Revisamos contratos, planillas y comprobantes antes de que lleguen las multas o los juicios.',
       imagen: '/images/porque-1.jpg',
     },
     {
@@ -146,13 +227,13 @@ export const porque = {
       imagen: '/images/porque-2.jpg',
     },
     {
-      titulo: 'Especialistas laborales y tributarios',
+      titulo: 'Laboral, tributario y contable',
       texto: 'Conocemos a fondo SUNAFIL y SUNAT, donde se juegan los riesgos más costosos para una empresa.',
       imagen: '/images/porque-3.jpg',
     },
     {
       titulo: 'Trato cercano',
-      texto: 'Te explicamos tu caso con claridad y te mantenemos informado en cada etapa.',
+      texto: 'Te explicamos tu caso con claridad, sin tecnicismos, y te acompañamos en cada etapa.',
       imagen: '/images/porque-4.jpg',
     },
   ],
@@ -164,10 +245,3 @@ export const mapa = {
   // Lo que se busca en Google Maps. Cambiar por la dirección exacta cuando se tenga.
   consulta: 'Castilla, Piura, Perú',
 };
-
-// Fotos con licencia Creative Commons que exigen dar crédito
-export const creditos = [
-  { autor: 'Edward J. Quevedo Macalupú', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:PLAZA_DE_ARMAS_DE_PIURA_-_PIURA.jpg' },
-  { autor: 'Solperuano', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:PUENTE_BOLOGNESI_-_PIURA.jpg' },
-  { autor: 'Pitxiquin', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Plaza_de_Armas_de_Piura02.jpg' },
-];
