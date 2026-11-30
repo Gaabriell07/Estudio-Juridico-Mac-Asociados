@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Foto from '../components/Foto.astro';
 import Icon from '../components/Icon.astro';
 import {
-  firma, hero, nosotros, pilares, bandas, areas, dosLados, casos, cita, directora, red, porque, mapa, whatsappUrl, wa,
+  firma, hero, nosotros, pilares, bandas, areas, dosLados, casos, cita, directora, red, programas, mapa, whatsappUrl, wa,
 } from '../data/site';
 const year = new Date().getFullYear();
 ---
@@ -52,8 +52,8 @@ const year = new Date().getFullYear();
       </ul>
     </section>
 
-    <!-- BANDA LABORAL -->
-    <div class="band band--full reveal"><Foto src={bandas.laboral} alt="Trabajadores con equipo de protección personal" /></div>
+    <!-- BANDA: abogada en su despacho -->
+    <div class="band band--full band--a reveal"><Foto src={bandas.banda1.src} alt={bandas.banda1.alt} /></div>
 
     <!-- ÁREAS DE PRÁCTICA -->
     <section id="areas" class="text-standard pad">
@@ -106,8 +106,8 @@ const year = new Date().getFullYear();
       </div>
     </section>
 
-    <!-- BANDA TRIBUTARIA -->
-    <div class="band band--full reveal"><Foto src={bandas.tributario} alt="Formularios tributarios y calculadora" /></div>
+    <!-- BANDA: abogada en su escritorio -->
+    <div class="band band--full band--b reveal"><Foto src={bandas.banda2.src} alt={bandas.banda2.alt} /></div>
 
     <!-- DIRECTORA -->
     <section id="directora" class="director pad">
@@ -158,6 +158,9 @@ const year = new Date().getFullYear();
         </div>
         <p class="red__motto reveal">{red.lema}</p>
         <p class="red__req reveal">{red.requisito}</p>
+        <ol class="red__steps reveal">
+          {red.pasos.map((x) => <li><strong>{x.titulo}</strong><span>{x.texto}</span></li>)}
+        </ol>
         <div class="red__actions reveal">
           <a class="border-button border-button--gold" href={red.inscripcion} target="_blank" rel="noopener">Inscríbete en la Red</a>
           <a class="border-button red__ghost" href={wa('Hola, soy abogada y quisiera información para unirme a la Red Jurídica Femenina del Perú.')} target="_blank" rel="noopener">
@@ -171,16 +174,23 @@ const year = new Date().getFullYear();
       <div class="red__img reveal"><Foto src={red.imagen} alt="Afiche de la Red Jurídica Femenina del Perú" /></div>
     </section>
 
-    <!-- POR QUÉ ELEGIRNOS -->
-    <section id="porque" class="text-standard pad">
-      <h2 class="pretitle reveal">{porque.pretitulo}</h2>
+    <!-- PROGRAMAS (catálogo de WhatsApp) -->
+    <section id="programas" class="text-standard pad">
+      <h2 class="pretitle reveal">{programas.pretitulo}</h2>
+      <p class="serif-lg reveal">{programas.destacado}</p>
       <div class="cards">
-        {porque.items.map((c, i) => (
+        {programas.items.map((c, i) => (
           <article class="card reveal">
-            <div class="card__img"><Foto src={c.imagen} alt="" /></div>
-            <span class="card__num">{String(i + 1).padStart(2, '0')}</span>
+            <a class="card__img" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${c.imagen}`} target="_blank" rel="noopener" aria-label={`Ver afiche completo: ${c.titulo}`}>
+              <Foto src={c.imagen} alt={`Afiche: ${c.titulo}`} />
+            </a>
+            <div class="card__head">
+              <span class="card__num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="card__tag">{c.tag}</span>
+            </div>
             <h3>{c.titulo}</h3>
             <p class="card__text">{c.texto}</p>
+            <a class="card__cta" href={wa(c.mensaje)} target="_blank" rel="noopener"><Icon name="whatsapp" size={14} /> {c.cta}</a>
           </article>
         ))}
       </div>
@@ -387,6 +397,11 @@ const year = new Date().getFullYear();
   .red__acts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
   .red__acts h4 { margin: 0 0 0.3rem; font-family: var(--serif); font-weight: 500; font-size: 1.4rem; color: var(--gold-light); }
   .red__acts p { font-size: 0.85rem; opacity: 0.8; }
+  .red__steps { list-style: none; counter-reset: paso; padding: 0; margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .red__steps li { counter-increment: paso; border-top: 1px solid rgba(220, 195, 154, 0.4); padding-top: 0.8rem; font-size: 0.8rem; }
+  .red__steps li::before { content: counter(paso, decimal-leading-zero); display: block; font-family: var(--serif); color: var(--gold); font-size: 1.3rem; }
+  .red__steps strong { display: block; font-weight: 600; margin: 0.2rem 0; }
+  .red__steps span { opacity: 0.75; }
   .red__req { margin-top: 0.6rem; font-size: 0.85rem; opacity: 0.8; }
   .red__ghost:hover { background: var(--off-white); color: var(--dark-green); border-color: var(--off-white); }
   .red__mail { margin-top: 1.2rem; font-size: 0.8rem; opacity: 0.7; }
@@ -404,17 +419,24 @@ const year = new Date().getFullYear();
   .red__img :global(img) { object-fit: cover; }
 
   /* CARDS */
-  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
   .card { display: flex; flex-direction: column; }
-  .card__img { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 1.4rem; }
-  .card__img :global(img) { transition: transform 0.8s ease; object-position: center 30%; }
+  .card__img { display: block; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 1.2rem; background: var(--dark-green); box-shadow: 0 18px 40px rgba(11, 23, 48, 0.15); }
+  .card__img :global(.foto) { background: var(--dark-green); }
+  .card__img :global(img) { transition: transform 0.8s ease; object-fit: contain; }
+  .card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; border-top: 1px solid var(--green); padding-top: 0.9rem; }
+  .card__tag { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wine); text-align: right; }
+  .card__cta { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1rem; font-size: 0.8rem; font-weight: 600; color: var(--green); border-bottom: 1px solid var(--gold); align-self: flex-start; padding-bottom: 2px; }
+  .card__cta:hover { color: var(--gold); }
+  .band--a :global(img) { object-position: 25% 30%; }
+  .band--b :global(img) { object-position: 72% 12%; }
   .card:hover .card__img :global(img) { transform: scale(1.04); }
   .card__num {
-    font-family: var(--serif); font-size: 2.6rem; line-height: 1;
-    color: var(--gold); border-top: 1px solid var(--green); padding-top: 1rem;
+    font-family: var(--serif); font-size: 2.2rem; line-height: 1;
+    color: var(--gold);
   }
   .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.15; margin: 0.8rem 0 0.7rem; }
-  .card__text { font-size: 0.88rem; color: var(--very-dark-grey); }
+  .card__text { font-size: 0.88rem; color: var(--very-dark-grey); flex: 1; }
 
   /* MAPA */
   .map {
@@ -479,7 +501,7 @@ const year = new Date().getFullYear();
   @media (max-width: 640px) {
     .map { grid-template-columns: 1fr; height: auto; min-height: 0; }
     .map__frame { height: 380px; }
-    .text-standard__flex, .areas, .pillars, .two-sides__cols, .gallery, .footer__right, .cards, .cases, .red__acts { grid-template-columns: 1fr; }
+    .text-standard__flex, .areas, .pillars, .two-sides__cols, .gallery, .footer__right, .cards, .cases, .red__acts, .red__steps { grid-template-columns: 1fr; }
     .cards { gap: 3rem; }
     .band { height: 50svh; }
     .director__photo::after { inset: 0.8rem -0.6rem -0.8rem 0.8rem; }

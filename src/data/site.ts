@@ -34,7 +34,7 @@ export const nav = [
   { label: 'El Estudio', href: '#estudio' },
   { label: 'Servicios', href: '#areas' },
   { label: 'Casos frecuentes', href: '#casos' },
-  { label: 'Directora', href: '#directora' },
+  { label: 'Programas', href: '#programas' },
   { label: 'Red Jurídica Femenina', href: '#red' },
   { label: 'Contacto', href: '#contacto' },
 ];
@@ -67,8 +67,8 @@ export const pilares = [
 ];
 
 export const bandas = {
-  laboral: '/images/banda-laboral.jpg',
-  tributario: '/images/banda-tributario.jpg',
+  banda1: { src: '/images/banda-abogada-1.jpg', alt: 'Abogada revisando un expediente en su despacho' },
+  banda2: { src: '/images/banda-abogada-2.jpg', alt: 'Abogada trabajando en su escritorio junto a la estatua de la justicia' },
   galeria: [
     { src: '/images/galeria-1.jpg', alt: 'Abogada asesorando a un cliente' },
     { src: '/images/galeria-2.jpg', alt: 'Revisión y firma de un contrato' },
@@ -208,33 +208,52 @@ export const red = {
     { titulo: 'Abogacía 360°', texto: 'Encuentros virtuales de formación: estrategia, negociación, IA aplicada y marca personal.' },
   ],
   requisito: 'Para abogadas y bachilleres en Derecho de todo el Perú.',
+  pasos: [
+    { titulo: 'Envía tu solicitud', texto: 'Completa el formulario de incorporación como asociada.' },
+    { titulo: 'Evaluación', texto: 'La Junta Directiva verifica tus datos y evalúa la solicitud, conforme al Estatuto.' },
+    { titulo: 'Constancia', texto: 'Al aprobarse, recibes tu número de registro institucional y tu Constancia de Incorporación.' },
+  ],
   lema: 'Unidas · Capacitadas · Influyentes · Líderes',
   inscripcion: 'https://docs.google.com/forms/d/e/1FAIpQLSehAtTQnVqivc8jXusm8j6oY0FKcQm3splPiXR4Ve_B2ophgw/viewform',
   email: 'red.juridica.fememina.peru@gmail.com',
 };
 
-export const porque = {
-  pretitulo: '¿Por qué elegirnos?',
+// Programas del catálogo de WhatsApp del Estudio
+export const programas = {
+  pretitulo: 'Nuestros programas',
+  destacado: 'Asesoría, capacitación y espacios para informar a la ciudadanía y fortalecer a las abogadas del Perú.',
   items: [
     {
-      titulo: 'Enfoque preventivo',
-      texto: 'Revisamos contratos, planillas y comprobantes antes de que lleguen las multas o los juicios.',
-      imagen: '/images/porque-1.jpg',
+      tag: 'Asesoría laboral',
+      titulo: 'Descansos médicos',
+      texto: 'Qué es, quién paga, cómo se canjea el certificado ante EsSalud, obligaciones del trabajador y del empleador, y los riesgos legales más frecuentes.',
+      imagen: '/images/programa-descansos-medicos.jpg',
+      cta: 'Consultar',
+      mensaje: 'Hola, vengo de su página web. Quisiera asesoría sobre descansos médicos.',
     },
     {
-      titulo: 'Atención en todo el Perú',
-      texto: 'Desde Piura atendemos a empresas y personas de todo el país, de forma presencial o virtual.',
-      imagen: '/images/porque-2.jpg',
+      tag: 'Asesoría gratuita',
+      titulo: 'Violencia contra la mujer',
+      texto: 'Asesoría gratuita a nivel nacional en casos de violencia contra la mujer e integrantes del grupo familiar, y capacitación sobre medidas de protección.',
+      imagen: '/images/programa-violencia-mujer.jpg',
+      cta: 'Pedir ayuda',
+      mensaje: 'Hola, vengo de su página web. Necesito orientación sobre un caso de violencia contra la mujer.',
     },
     {
-      titulo: 'Laboral, tributario y contable',
-      texto: 'Conocemos a fondo SUNAFIL y SUNAT, donde se juegan los riesgos más costosos para una empresa.',
-      imagen: '/images/porque-3.jpg',
+      tag: 'Red Jurídica Femenina',
+      titulo: 'Abogacía 360°',
+      texto: 'Encuentro virtual de formación para asociadas: estrategia jurídica, negociación, tecnología e IA y marca personal. Con certificación gratuita.',
+      imagen: '/images/programa-abogacia-360.jpg',
+      cta: 'Quiero participar',
+      mensaje: 'Hola, soy abogada y quisiera información sobre Abogacía 360° de la Red Jurídica Femenina del Perú.',
     },
     {
-      titulo: 'Trato cercano',
-      texto: 'Te explicamos tu caso con claridad, sin tecnicismos, y te acompañamos en cada etapa.',
-      imagen: '/images/porque-4.jpg',
+      tag: 'En vivo por TikTok',
+      titulo: 'Martes en Red',
+      texto: 'Todos los martes a las 8:00 p. m., abogadas especialistas responden en vivo dudas sobre familia, penal, seguros y más.',
+      imagen: '/images/programa-martes-en-red.jpg',
+      cta: 'Más información',
+      mensaje: 'Hola, vengo de su página web. Quisiera información sobre Martes en Red.',
     },
   ],
 };
