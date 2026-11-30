@@ -68,7 +68,6 @@ export const pilares = [
 
 export const bandas = {
   banda1: { src: '/images/banda-abogada-1.jpg', alt: 'Abogada revisando un expediente en su despacho' },
-  banda2: { src: '/images/banda-abogadas-red.jpg', alt: 'Equipo de abogadas latinoamericanas' },
   galeria: [
     { src: '/images/galeria-1.jpg', alt: 'Abogada asesorando a un cliente' },
     { src: '/images/galeria-2.jpg', alt: 'Revisión y firma de un contrato' },
